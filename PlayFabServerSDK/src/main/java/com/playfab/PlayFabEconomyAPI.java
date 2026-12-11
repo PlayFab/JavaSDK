@@ -543,7 +543,7 @@ public class PlayFabEconomyAPI {
      * Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single request. When the
      * response code is 202, one or more operations did not complete within the timeframe of the request. You can identify the
      * pending operations by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime
-     * within 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API.
+     * within 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API.
      * @param request ExecuteTransferOperationsRequest
      * @return Async Task will return ExecuteTransferOperationsResponse
      */
@@ -560,7 +560,7 @@ public class PlayFabEconomyAPI {
      * Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single request. When the
      * response code is 202, one or more operations did not complete within the timeframe of the request. You can identify the
      * pending operations by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime
-     * within 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API.
+     * within 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API.
      * @param request ExecuteTransferOperationsRequest
      * @return ExecuteTransferOperationsResponse
      */
@@ -585,7 +585,7 @@ public class PlayFabEconomyAPI {
      * Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single request. When the
      * response code is 202, one or more operations did not complete within the timeframe of the request. You can identify the
      * pending operations by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime
-     * within 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API.
+     * within 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API.
      */
     @SuppressWarnings("unchecked")
     private static PlayFabResult<ExecuteTransferOperationsResponse> privateExecuteTransferOperationsAsync(final ExecuteTransferOperationsRequest request) throws Exception {
@@ -1096,7 +1096,7 @@ public class PlayFabEconomyAPI {
 
     /**
      * Get the status of an inventory operation using an OperationToken. You can check on the operation status at anytime
-     * within 1 day of the request by passing the TransactionToken to the this API.
+     * within 1 day of the request by passing the OperationToken to the this API.
      * @param request GetInventoryOperationStatusRequest
      * @return Async Task will return GetInventoryOperationStatusResponse
      */
@@ -1111,7 +1111,7 @@ public class PlayFabEconomyAPI {
 
     /**
      * Get the status of an inventory operation using an OperationToken. You can check on the operation status at anytime
-     * within 1 day of the request by passing the TransactionToken to the this API.
+     * within 1 day of the request by passing the OperationToken to the this API.
      * @param request GetInventoryOperationStatusRequest
      * @return GetInventoryOperationStatusResponse
      */
@@ -1134,7 +1134,7 @@ public class PlayFabEconomyAPI {
 
     /**
      * Get the status of an inventory operation using an OperationToken. You can check on the operation status at anytime
-     * within 1 day of the request by passing the TransactionToken to the this API.
+     * within 1 day of the request by passing the OperationToken to the this API.
      */
     @SuppressWarnings("unchecked")
     private static PlayFabResult<GetInventoryOperationStatusResponse> privateGetInventoryOperationStatusAsync(final GetInventoryOperationStatusRequest request) throws Exception {
@@ -1711,6 +1711,68 @@ public class PlayFabEconomyAPI {
     }
 
     /**
+     * Get an Xsolla payment token for an item.
+     * @param request GetXsollaPaymentTokenRequest
+     * @return Async Task will return GetXsollaPaymentTokenResponse
+     */
+    @SuppressWarnings("unchecked")
+    public static FutureTask<PlayFabResult<GetXsollaPaymentTokenResponse>> GetXsollaPaymentTokenAsync(final GetXsollaPaymentTokenRequest request) {
+        return new FutureTask(new Callable<PlayFabResult<GetXsollaPaymentTokenResponse>>() {
+            public PlayFabResult<GetXsollaPaymentTokenResponse> call() throws Exception {
+                return privateGetXsollaPaymentTokenAsync(request);
+            }
+        });
+    }
+
+    /**
+     * Get an Xsolla payment token for an item.
+     * @param request GetXsollaPaymentTokenRequest
+     * @return GetXsollaPaymentTokenResponse
+     */
+    @SuppressWarnings("unchecked")
+    public static PlayFabResult<GetXsollaPaymentTokenResponse> GetXsollaPaymentToken(final GetXsollaPaymentTokenRequest request) {
+        FutureTask<PlayFabResult<GetXsollaPaymentTokenResponse>> task = new FutureTask(new Callable<PlayFabResult<GetXsollaPaymentTokenResponse>>() {
+            public PlayFabResult<GetXsollaPaymentTokenResponse> call() throws Exception {
+                return privateGetXsollaPaymentTokenAsync(request);
+            }
+        });
+        try {
+            task.run();
+            return task.get();
+        } catch(Exception e) {
+            PlayFabResult<GetXsollaPaymentTokenResponse> exceptionResult = new PlayFabResult<GetXsollaPaymentTokenResponse>();
+            exceptionResult.Error = PlayFabHTTP.GeneratePfError(-1, PlayFabErrorCode.Unknown, e.getMessage(), null, null);
+            return exceptionResult;
+        }
+    }
+
+    /** Get an Xsolla payment token for an item. */
+    @SuppressWarnings("unchecked")
+    private static PlayFabResult<GetXsollaPaymentTokenResponse> privateGetXsollaPaymentTokenAsync(final GetXsollaPaymentTokenRequest request) throws Exception {
+        if (PlayFabSettings.EntityToken == null) throw new Exception ("Must call GetEntityToken before you can use the Entity API");
+
+        FutureTask<Object> task = PlayFabHTTP.doPost(PlayFabSettings.GetURL("/Inventory/GetXsollaPaymentToken"), request, "X-EntityToken", PlayFabSettings.EntityToken);
+        task.run();
+        Object httpResult = task.get();
+        if (httpResult instanceof PlayFabError) {
+            PlayFabError error = (PlayFabError)httpResult;
+            if (PlayFabSettings.GlobalErrorHandler != null)
+                PlayFabSettings.GlobalErrorHandler.callback(error);
+            PlayFabResult result = new PlayFabResult<GetXsollaPaymentTokenResponse>();
+            result.Error = error;
+            return result;
+        }
+        String resultRawJson = (String) httpResult;
+
+        PlayFabJsonSuccess<GetXsollaPaymentTokenResponse> resultData = gson.fromJson(resultRawJson, new TypeToken<PlayFabJsonSuccess<GetXsollaPaymentTokenResponse>>(){}.getType());
+        GetXsollaPaymentTokenResponse result = resultData.data;
+
+        PlayFabResult<GetXsollaPaymentTokenResponse> pfResult = new PlayFabResult<GetXsollaPaymentTokenResponse>();
+        pfResult.Result = result;
+        return pfResult;
+    }
+
+    /**
      * Initiates a publish of an item from the working catalog to the public catalog. You can use the GetItemPublishStatus API
      * to track the state of the item publish.
      * @param request PublishDraftItemRequest
@@ -2279,6 +2341,68 @@ public class PlayFabEconomyAPI {
     }
 
     /**
+     * Redeem items.
+     * @param request RedeemXsollaInventoryItemsRequest
+     * @return Async Task will return RedeemXsollaInventoryItemsResponse
+     */
+    @SuppressWarnings("unchecked")
+    public static FutureTask<PlayFabResult<RedeemXsollaInventoryItemsResponse>> RedeemXsollaInventoryItemsAsync(final RedeemXsollaInventoryItemsRequest request) {
+        return new FutureTask(new Callable<PlayFabResult<RedeemXsollaInventoryItemsResponse>>() {
+            public PlayFabResult<RedeemXsollaInventoryItemsResponse> call() throws Exception {
+                return privateRedeemXsollaInventoryItemsAsync(request);
+            }
+        });
+    }
+
+    /**
+     * Redeem items.
+     * @param request RedeemXsollaInventoryItemsRequest
+     * @return RedeemXsollaInventoryItemsResponse
+     */
+    @SuppressWarnings("unchecked")
+    public static PlayFabResult<RedeemXsollaInventoryItemsResponse> RedeemXsollaInventoryItems(final RedeemXsollaInventoryItemsRequest request) {
+        FutureTask<PlayFabResult<RedeemXsollaInventoryItemsResponse>> task = new FutureTask(new Callable<PlayFabResult<RedeemXsollaInventoryItemsResponse>>() {
+            public PlayFabResult<RedeemXsollaInventoryItemsResponse> call() throws Exception {
+                return privateRedeemXsollaInventoryItemsAsync(request);
+            }
+        });
+        try {
+            task.run();
+            return task.get();
+        } catch(Exception e) {
+            PlayFabResult<RedeemXsollaInventoryItemsResponse> exceptionResult = new PlayFabResult<RedeemXsollaInventoryItemsResponse>();
+            exceptionResult.Error = PlayFabHTTP.GeneratePfError(-1, PlayFabErrorCode.Unknown, e.getMessage(), null, null);
+            return exceptionResult;
+        }
+    }
+
+    /** Redeem items. */
+    @SuppressWarnings("unchecked")
+    private static PlayFabResult<RedeemXsollaInventoryItemsResponse> privateRedeemXsollaInventoryItemsAsync(final RedeemXsollaInventoryItemsRequest request) throws Exception {
+        if (PlayFabSettings.EntityToken == null) throw new Exception ("Must call GetEntityToken before you can use the Entity API");
+
+        FutureTask<Object> task = PlayFabHTTP.doPost(PlayFabSettings.GetURL("/Inventory/RedeemXsollaInventoryItems"), request, "X-EntityToken", PlayFabSettings.EntityToken);
+        task.run();
+        Object httpResult = task.get();
+        if (httpResult instanceof PlayFabError) {
+            PlayFabError error = (PlayFabError)httpResult;
+            if (PlayFabSettings.GlobalErrorHandler != null)
+                PlayFabSettings.GlobalErrorHandler.callback(error);
+            PlayFabResult result = new PlayFabResult<RedeemXsollaInventoryItemsResponse>();
+            result.Error = error;
+            return result;
+        }
+        String resultRawJson = (String) httpResult;
+
+        PlayFabJsonSuccess<RedeemXsollaInventoryItemsResponse> resultData = gson.fromJson(resultRawJson, new TypeToken<PlayFabJsonSuccess<RedeemXsollaInventoryItemsResponse>>(){}.getType());
+        RedeemXsollaInventoryItemsResponse result = resultData.data;
+
+        PlayFabResult<RedeemXsollaInventoryItemsResponse> pfResult = new PlayFabResult<RedeemXsollaInventoryItemsResponse>();
+        pfResult.Result = result;
+        return pfResult;
+    }
+
+    /**
      * Submit a report for an item, indicating in what way the item is inappropriate.
      * @param request ReportItemRequest
      * @return Async Task will return ReportItemResponse
@@ -2801,9 +2925,8 @@ public class PlayFabEconomyAPI {
     /**
      * Transfer inventory items. When transferring across collections, a 202 response indicates that the transfer did not
      * complete within the timeframe of the request. You can identify the pending operations by looking for OperationStatus =
-     * 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the
-     * TransactionToken to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found
-     * here:
+     * 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
+     * to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found here:
      * https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
      * @param request TransferInventoryItemsRequest
      * @return Async Task will return TransferInventoryItemsResponse
@@ -2820,9 +2943,8 @@ public class PlayFabEconomyAPI {
     /**
      * Transfer inventory items. When transferring across collections, a 202 response indicates that the transfer did not
      * complete within the timeframe of the request. You can identify the pending operations by looking for OperationStatus =
-     * 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the
-     * TransactionToken to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found
-     * here:
+     * 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
+     * to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found here:
      * https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
      * @param request TransferInventoryItemsRequest
      * @return TransferInventoryItemsResponse
@@ -2847,9 +2969,8 @@ public class PlayFabEconomyAPI {
     /**
      * Transfer inventory items. When transferring across collections, a 202 response indicates that the transfer did not
      * complete within the timeframe of the request. You can identify the pending operations by looking for OperationStatus =
-     * 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the
-     * TransactionToken to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found
-     * here:
+     * 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
+     * to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found here:
      * https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
      */
     @SuppressWarnings("unchecked")

@@ -182,7 +182,11 @@ public class PlayFabServerModels {
         public Date Created;
         /** The time when this ban expires. Permanent bans do not have expiration date. */
         public Date Expires;
-        /** The IP address on which the ban was applied. May affect multiple players. */
+        /**
+         * Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle to read title-level IP bans.
+         * @deprecated Please use GetIPBansForTitle instead.
+         */
+        @Deprecated
         public String IPAddress;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         public String PlayFabId;
@@ -197,7 +201,11 @@ public class PlayFabServerModels {
     public static class BanRequest {
         /** The duration in hours for the ban. Leave this blank for a permanent ban. */
         public Long DurationInHours;
-        /** IP address to be banned. May affect multiple players. */
+        /**
+         * Deprecated. IP address to associate with this player ban. Use CreateIPBan to create a title-level IP ban.
+         * @deprecated Please use CreateIPBan instead.
+         */
+        @Deprecated
         public String IPAddress;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         public String PlayFabId;
@@ -209,8 +217,8 @@ public class PlayFabServerModels {
     }
 
     /**
-     * The existence of each user will not be verified. When banning by IP, multiple players may be affected, so use this
-     * feature with caution. Returns information about the new bans.
+     * The existence of each user will not be verified. Creating player-bound IP bans is deprecated; use the Admin CreateIPBan
+     * API to create a title-level IP ban. Returns information about the new bans.
      */
     public static class BanUsersRequest {
         /** List of ban requests to be applied. Maximum 100. */
@@ -1775,6 +1783,7 @@ public class PlayFabServerModels {
         IPAddressNotFound,
         PSNNextGenNotConfiguredForTitle,
         InvalidNintendoIssuer,
+        NamespaceHasAutomation,
         MatchmakingEntityInvalid,
         MatchmakingPlayerAttributesInvalid,
         MatchmakingQueueNotFound,
@@ -2095,6 +2104,8 @@ public class PlayFabServerModels {
         GameSaveAlreadyAutoRolledBack,
         GameSaveManifestNotEligibleForRestore,
         GameSaveManifestArchived,
+        GameSaveFileNotInManifest,
+        GameSaveMultipleWorkspacesCannotBeDisabled,
         StateShareForbidden,
         StateShareTitleNotInFlight,
         StateShareStateNotFound,
@@ -3823,6 +3834,19 @@ public class PlayFabServerModels {
         
     }
 
+    /** Signs in a player with a Nintendo service account token from a trusted server. */
+    public static class LoginWithNintendoServiceAccountRequest {
+        /** Automatically create a PlayFab account if one is not already linked to this Nintendo service account. */
+        public Boolean CreateAccount;
+        /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
+        public Map<String,String> CustomTags;
+        /** The JSON Web token (JWT) returned by Nintendo after login. */
+        public String IdentityToken;
+        /** Flags for player information to include in the login response. */
+        public GetPlayerCombinedInfoRequestParams InfoRequestParameters;
+        
+    }
+
     /**
      * If this is the first time a user has signed in with the PlayStation :tm: Network account and CreateAccount is set to
      * true, a new PlayFab account will be created and linked to the PlayStation :tm: Network account. In this case, no email
@@ -5130,7 +5154,12 @@ public class PlayFabServerModels {
         public String BanId;
         /** The updated expiration date for the ban. Null for no change. */
         public Date Expires;
-        /** The updated IP address for the ban. Null for no change. */
+        /**
+         * Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan to update a title-level IP ban.
+         * Null for no change.
+         * @deprecated Please use UpdateIPBan instead.
+         */
+        @Deprecated
         public String IPAddress;
         /** Whether to make this ban permanent. Set to true to make this ban permanent. This will not modify Active state. */
         public Boolean Permanent;
@@ -5142,8 +5171,9 @@ public class PlayFabServerModels {
     }
 
     /**
-     * For each ban, only updates the values that are set. Leave any value to null for no change. If a ban could not be found,
-     * the rest are still applied. Returns information about applied updates only.
+     * For each ban, only updates the values that are set. Leave any value null for no change. An IP address can only be
+     * changed on a legacy player ban that already has one; use the Admin UpdateIPBan API for title-level IP bans. If a ban
+     * could not be found, the rest are still applied. Returns information about applied updates only.
      */
     public static class UpdateBansRequest {
         /** List of bans to be updated. Maximum 100. */

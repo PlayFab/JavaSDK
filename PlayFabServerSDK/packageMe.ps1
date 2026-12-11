@@ -5,4 +5,4 @@ New-Item -ItemType Directory -Force ./builds
 popd
 
 cd target
-Copy-Item  server-sdk-0.267.260922.jar -Destination ../../builds/server-sdk-0.267.260922.jar
+Copy-Item  server-sdk-0.269.261204.jar -Destination ../../builds/server-sdk-0.269.261204.jar

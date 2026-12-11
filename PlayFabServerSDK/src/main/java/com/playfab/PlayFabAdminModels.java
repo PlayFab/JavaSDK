@@ -236,7 +236,11 @@ public class PlayFabAdminModels {
         public Date Created;
         /** The time when this ban expires. Permanent bans do not have expiration date. */
         public Date Expires;
-        /** The IP address on which the ban was applied. May affect multiple players. */
+        /**
+         * Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle to read title-level IP bans.
+         * @deprecated Please use GetIPBansForTitle instead.
+         */
+        @Deprecated
         public String IPAddress;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         public String PlayFabId;
@@ -267,7 +271,11 @@ public class PlayFabAdminModels {
     public static class BanRequest {
         /** The duration in hours for the ban. Leave this blank for a permanent ban. */
         public Long DurationInHours;
-        /** IP address to be banned. May affect multiple players. */
+        /**
+         * Deprecated. IP address to associate with this player ban. Use CreateIPBan to create a title-level IP ban.
+         * @deprecated Please use CreateIPBan instead.
+         */
+        @Deprecated
         public String IPAddress;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         public String PlayFabId;
@@ -279,8 +287,8 @@ public class PlayFabAdminModels {
     }
 
     /**
-     * The existence of each user will not be verified. When banning by IP, multiple players may be affected, so use this
-     * feature with caution. Returns information about the new bans.
+     * The existence of each user will not be verified. Creating player-bound IP bans is deprecated; use CreateIPBan to create
+     * a title-level IP ban. Returns information about the new bans.
      */
     public static class BanUsersRequest {
         /** List of ban requests to be applied. Maximum 100. */
@@ -835,10 +843,7 @@ public class PlayFabAdminModels {
         
     }
 
-    /**
-     * Task name is unique within a title. Using a task name that's already taken will cause a name conflict error. Too many
-     * create-task requests within a short time will cause a create conflict error.
-     */
+    /** Insights scheduled scaling is no longer available. */
     public static class CreateInsightsScheduledScalingTaskRequest {
         /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
         public Map<String,String> CustomTags;
@@ -2198,6 +2203,7 @@ public class PlayFabAdminModels {
         IPAddressNotFound,
         PSNNextGenNotConfiguredForTitle,
         InvalidNintendoIssuer,
+        NamespaceHasAutomation,
         MatchmakingEntityInvalid,
         MatchmakingPlayerAttributesInvalid,
         MatchmakingQueueNotFound,
@@ -2518,6 +2524,8 @@ public class PlayFabAdminModels {
         GameSaveAlreadyAutoRolledBack,
         GameSaveManifestNotEligibleForRestore,
         GameSaveManifestArchived,
+        GameSaveFileNotInManifest,
+        GameSaveMultipleWorkspacesCannotBeDisabled,
         StateShareForbidden,
         StateShareTitleNotInFlight,
         StateShareStateNotFound,
@@ -5239,7 +5247,12 @@ public class PlayFabAdminModels {
         public String BanId;
         /** The updated expiration date for the ban. Null for no change. */
         public Date Expires;
-        /** The updated IP address for the ban. Null for no change. */
+        /**
+         * Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan to update a title-level IP ban.
+         * Null for no change.
+         * @deprecated Please use UpdateIPBan instead.
+         */
+        @Deprecated
         public String IPAddress;
         /** Whether to make this ban permanent. Set to true to make this ban permanent. This will not modify Active state. */
         public Boolean Permanent;
@@ -5251,8 +5264,9 @@ public class PlayFabAdminModels {
     }
 
     /**
-     * For each ban, only updates the values that are set. Leave any value to null for no change. If a ban could not be found,
-     * the rest are still applied. Returns information about applied updates only.
+     * For each ban, only updates the values that are set. Leave any value null for no change. An IP address can only be
+     * changed on a legacy player ban that already has one; use UpdateIPBan for title-level IP bans. If a ban could not be
+     * found, the rest are still applied. Returns information about applied updates only.
      */
     public static class UpdateBansRequest {
         /** List of bans to be updated. Maximum 100. */

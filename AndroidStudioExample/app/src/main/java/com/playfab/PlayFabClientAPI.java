@@ -4209,7 +4209,7 @@ public class PlayFabClientAPI {
     /**
      * _NOTE: This is a Legacy Economy API, and is in bugfix-only mode. All new Economy features are being developed only for
      * version 2._ Retrieves a purchase along with its current PlayFab status. Returns inventory items from the purchase that
-     * are still active.
+     * are still active. The order must belong to the authenticated title.
      * @param request GetPurchaseRequest
      * @return Async Task will return GetPurchaseResult
      */
@@ -4225,7 +4225,7 @@ public class PlayFabClientAPI {
     /**
      * _NOTE: This is a Legacy Economy API, and is in bugfix-only mode. All new Economy features are being developed only for
      * version 2._ Retrieves a purchase along with its current PlayFab status. Returns inventory items from the purchase that
-     * are still active.
+     * are still active. The order must belong to the authenticated title.
      * @param request GetPurchaseRequest
      * @return GetPurchaseResult
      */
@@ -4249,7 +4249,7 @@ public class PlayFabClientAPI {
     /**
      * _NOTE: This is a Legacy Economy API, and is in bugfix-only mode. All new Economy features are being developed only for
      * version 2._ Retrieves a purchase along with its current PlayFab status. Returns inventory items from the purchase that
-     * are still active.
+     * are still active. The order must belong to the authenticated title.
      */
     @SuppressWarnings("unchecked")
     private static PlayFabResult<GetPurchaseResult> privateGetPurchaseAsync(final GetPurchaseRequest request) throws Exception {

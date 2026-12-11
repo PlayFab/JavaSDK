@@ -577,7 +577,7 @@ public class PlayFabMultiplayerAPI {
     }
 
     /**
-     * Create a matchmaking ticket as a client.
+     * Create a player-style matchmaking ticket.
      * @param request CreateMatchmakingTicketRequest
      * @return Async Task will return CreateMatchmakingTicketResult
      */
@@ -591,7 +591,7 @@ public class PlayFabMultiplayerAPI {
     }
 
     /**
-     * Create a matchmaking ticket as a client.
+     * Create a player-style matchmaking ticket.
      * @param request CreateMatchmakingTicketRequest
      * @return CreateMatchmakingTicketResult
      */
@@ -612,7 +612,7 @@ public class PlayFabMultiplayerAPI {
         }
     }
 
-    /** Create a matchmaking ticket as a client. */
+    /** Create a player-style matchmaking ticket. */
     @SuppressWarnings("unchecked")
     private static PlayFabResult<CreateMatchmakingTicketResult> privateCreateMatchmakingTicketAsync(final CreateMatchmakingTicketRequest request) throws Exception {
         if (PlayFabSettings.EntityToken == null) throw new Exception ("Must call GetEntityToken before you can use the Entity API");

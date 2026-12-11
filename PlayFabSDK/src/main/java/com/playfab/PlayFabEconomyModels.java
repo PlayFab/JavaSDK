@@ -1229,6 +1229,33 @@ public class PlayFabEconomyModels {
         
     }
 
+    /** The request to get an Xsolla payment token for an item */
+    public static class GetXsollaPaymentTokenRequest {
+        /** The quantity of the item to purchase. (Default=1) */
+        public Integer Amount;
+        /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
+        public Map<String,String> CustomTags;
+        /** The entity to perform this action on. */
+        public EntityKey Entity;
+        /**
+         * The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the
+         * Xsolla SKU.
+         */
+        public InventoryItemReference Item;
+        /** The absolute http or https URL Xsolla redirects the player to after payment. */
+        public String ReturnUrl;
+        
+    }
+
+    /** The response for getting an Xsolla payment token */
+    public static class GetXsollaPaymentTokenResponse {
+        /** The Xsolla order ID. Pass it to RedeemXsollaInventoryItems after payment. */
+        public String OrderId;
+        /** The Xsolla payment token used to open the Xsolla Pay Station. Pass it to RedeemXsollaInventoryItems after payment. */
+        public String ProviderToken;
+        
+    }
+
     public static class GooglePlayProductPurchase {
         /** The Product ID (SKU) of the InApp product purchased from the Google Play store. */
         public String ProductId;
@@ -1281,7 +1308,10 @@ public class PlayFabEconomyModels {
          * byte limit.
          */
         public Object DisplayProperties;
-        /** Only used for subscriptions. The date of when the item will expire in UTC. */
+        /**
+         * Only used for subscriptions. The effective expiration in UTC used for entitlement access. May include marketplace grace
+         * time.
+         */
         public Date ExpirationDate;
         /** The id of the item. This should correspond to the item id in the catalog. */
         public String Id;
@@ -1684,6 +1714,32 @@ public class PlayFabEconomyModels {
     }
 
     public static class RedeemSteamInventoryItemsResponse {
+        /** The list of failed redemptions from the external marketplace. */
+        public ArrayList<RedemptionFailure> Failed;
+        /** The list of successful redemptions from the external marketplace. */
+        public ArrayList<RedemptionSuccess> Succeeded;
+        /** The Transaction IDs associated with the inventory modifications */
+        public ArrayList<String> TransactionIds;
+        
+    }
+
+    /** The request for a redeem Xsolla inventory items */
+    public static class RedeemXsollaInventoryItemsRequest {
+        /** The id of the entity's collection to perform this action on. (Default="default") */
+        public String CollectionId;
+        /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
+        public Map<String,String> CustomTags;
+        /** The entity to perform this action on. */
+        public EntityKey Entity;
+        /** The Xsolla order ID returned by GetXsollaPaymentToken. */
+        public String OrderId;
+        /** The Xsolla payment token returned by GetXsollaPaymentToken. */
+        public String XsollaToken;
+        
+    }
+
+    /** The response for a redeem Xsolla inventory items */
+    public static class RedeemXsollaInventoryItemsResponse {
         /** The list of failed redemptions from the external marketplace. */
         public ArrayList<RedemptionFailure> Failed;
         /** The list of successful redemptions from the external marketplace. */

@@ -399,7 +399,7 @@ public class PlayFabAdminAPI {
     }
 
     /**
-     * Bans users by PlayFab ID with optional IP address for the provided game.
+     * Bans users by PlayFab ID for the provided game.
      * @param request BanUsersRequest
      * @return Async Task will return BanUsersResult
      */
@@ -413,7 +413,7 @@ public class PlayFabAdminAPI {
     }
 
     /**
-     * Bans users by PlayFab ID with optional IP address for the provided game.
+     * Bans users by PlayFab ID for the provided game.
      * @param request BanUsersRequest
      * @return BanUsersResult
      */
@@ -434,7 +434,7 @@ public class PlayFabAdminAPI {
         }
     }
 
-    /** Bans users by PlayFab ID with optional IP address for the provided game. */
+    /** Bans users by PlayFab ID for the provided game. */
     @SuppressWarnings("unchecked")
     private static PlayFabResult<BanUsersResult> privateBanUsersAsync(final BanUsersRequest request) throws Exception {
         if (PlayFabSettings.DeveloperSecretKey == null) throw new Exception ("Must have PlayFabSettings.DeveloperSecretKey set to call this method");
@@ -652,7 +652,7 @@ public class PlayFabAdminAPI {
     }
 
     /**
-     * Create a Insights Scheduled Scaling task, which can scale Insights Performance Units on a schedule
+     * This API is retired and no longer creates Insights Scheduled Scaling tasks.
      * @param request CreateInsightsScheduledScalingTaskRequest
      * @return Async Task will return CreateTaskResult
      */
@@ -666,7 +666,7 @@ public class PlayFabAdminAPI {
     }
 
     /**
-     * Create a Insights Scheduled Scaling task, which can scale Insights Performance Units on a schedule
+     * This API is retired and no longer creates Insights Scheduled Scaling tasks.
      * @param request CreateInsightsScheduledScalingTaskRequest
      * @return CreateTaskResult
      */
@@ -687,7 +687,7 @@ public class PlayFabAdminAPI {
         }
     }
 
-    /** Create a Insights Scheduled Scaling task, which can scale Insights Performance Units on a schedule */
+    /** This API is retired and no longer creates Insights Scheduled Scaling tasks. */
     @SuppressWarnings("unchecked")
     private static PlayFabResult<CreateTaskResult> privateCreateInsightsScheduledScalingTaskAsync(final CreateInsightsScheduledScalingTaskRequest request) throws Exception {
         if (PlayFabSettings.DeveloperSecretKey == null) throw new Exception ("Must have PlayFabSettings.DeveloperSecretKey set to call this method");
